@@ -1,5 +1,7 @@
 # OMA-DownloadManager v9 (0.9.0)
 
+![OMA-DownloadManager screenshot](docs/screenshot.png)
+
 > v9 (0.9.0): renamed from BuffloDownloadManager to OMA-DownloadManager (OMA- = public distribution, Bufflo = internal). No feature change. Do not build v8 or older for distribution.
 
 
