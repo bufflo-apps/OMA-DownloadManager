@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>OMA-DownloadManager</title>
+<link rel="stylesheet" href="ui.css"></head>
+<body>
+<h1><img src="icons/icon32.png" alt="">OMA-DownloadManager</h1>
+<div id="status">앱 연결 확인 중…</div>
+<label><input type="checkbox" id="intercept"> 브라우저 다운로드를 가로채 앱으로 보내기 (기본 꺼짐)</label>
+<label><input type="checkbox" id="sendReferer"> Referer 보내기</label>
+<label><input type="checkbox" id="sendCookies"> 쿠키 보내기 (선택 권한, 기본 꺼짐)</label>
+<div class="row">
+  <button id="sendTab">현재 탭을 앱으로 보내기</button>
+  <button id="openOptions" class="ghost">옵션</button>
+</div>
+<script src="shared.js"></script><script src="popup.js"></script>
+</body></html>

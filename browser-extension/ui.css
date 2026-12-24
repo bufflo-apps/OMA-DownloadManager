@@ -1,0 +1,12 @@
+body{font-family:system-ui,"Noto Sans CJK KR",sans-serif;font-size:13px;color:#26313f;
+  background:#f7f9fc;margin:0;padding:14px;min-width:300px}
+h1{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+h1 img{width:24px;height:24px}
+label{display:flex;gap:8px;align-items:flex-start;margin:9px 0;line-height:1.45}
+input[type=text]{width:100%;box-sizing:border-box;padding:7px 9px;border:1px solid #c2cedd;
+  border-radius:8px;font-family:ui-monospace,monospace;font-size:12px}
+button{background:#36536f;color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+button.ghost{background:#fff;color:#26313f;border:1px solid #c2cedd}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#status{margin-top:10px;line-height:1.5;white-space:pre-wrap}
+.ok{color:#1d7a35}.bad{color:#a33327}.muted{color:#647488;line-height:1.55}

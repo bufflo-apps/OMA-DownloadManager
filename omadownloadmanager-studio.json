@@ -1,0 +1,66 @@
+{
+  "apps": [
+    {
+      "alarm_seen_version": "",
+      "design": "",
+      "features": [
+        "Autostart at login (XDG), start minimized to system tray, close/minimize-to-tray options, tray menu (show/hide/pause/resume/quit) (2026-12-24)",
+        "Clipboard URL recognition (native wl-paste/xclip watcher, optional auto-add) + browser extension/local bridge/oma-download:// protocol (2026-12-24)",
+        "Multi-download up to 10 at once + 32 connections, torrent (.torrent file/magnet) via aria2c, IDM-style outline-icon UI with detail dialog (2026-12-24)",
+        "Common progress status card with completion and error notices (2026-12-23 spec)"
+      ],
+      "github": "",
+      "id": "bufflodownloadmanager",
+      "kind": "desktop",
+      "last_run_method": "",
+      "latest": "v12",
+      "links": [],
+      "memo": "Renamed BuffloDownloadManager -> OMA-DownloadManager v9 2026-12-24; id kept as bufflodownloadmanager for history continuity.",
+      "name": "OMA-DownloadManager",
+      "site": "",
+      "versions": [
+        {
+          "version": "v12",
+          "date": "2026-12-24",
+          "note": "Login autostart via XDG desktop file ($APPIMAGE-aware, --minimized when start-minimized), start minimized to tray (--minimized/--tray/--hidden or persisted setting, no window flash), system tray icon (left-click toggle, right-click menu, ko/en labels, graceful fallback without appindicator), close/minimize-to-tray opt-ins, second launch shows tray-hidden window, backend queue thread keeps downloads advancing while hidden.",
+          "blocked": false,
+          "status": "최신",
+          "memo": ""
+        },
+        {
+          "version": "v11",
+          "date": "2026-12-24",
+          "note": "Background clipboard watch (wl-paste/xclip/xsel, opt-in, optional auto-add of direct file/magnet URLs), browser extension (context menus, popup, optional download interception, referer/cookie opt-in), token-protected local bridge 127.0.0.1:17890, oma-download:// protocol + desktop integration script, browser headers passed to aria2/curl without persisting cookies.",
+          "blocked": false,
+          "status": "이전",
+          "memo": ""
+        },
+        {
+          "version": "v10",
+          "date": "2026-12-24",
+          "note": "Multi-download (10 at once, default 16 connections, aria2 sidecar bundling in build scripts), local .torrent files (picker/drag-drop/paste magnet), torrent progress with connections/peers, IDM-style clean outline-icon UI + per-download detail dialog, new segmented-arc icon.",
+          "blocked": false,
+          "status": "이전",
+          "memo": ""
+        },
+        {
+          "version": "v9",
+          "date": "2026-12-24",
+          "note": "Renamed to OMA-DownloadManager (OMA- distribution naming). No feature change.",
+          "blocked": false,
+          "status": "이전",
+          "memo": ""
+        },
+        {
+          "blocked": false,
+          "date": "2026-12-23",
+          "memo": "",
+          "note": "Common progress status: an overall download status card (current file, real % from bytes, active count; indeterminate when a total size is unknown), completion/failure notices on download state changes, and progress for adding URLs, grabbing links, clearing completed, SHA-256 verify, delete file and queue restore. Per-job bars are indeterminate instead of 0% when the total is unknown. Queue/settings unchanged.",
+          "status": "이전",
+          "version": "v8"
+        }
+      ],
+      "zip_prefix": "omadownloadmanager"
+    }
+  ]
+}
