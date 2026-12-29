@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="caramel">
+<head>
+<meta charset="utf-8">
+<title>OMA-DownloadManager</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="song.css">
+<script src="theme-init.js"></script>
+</head>
+<body>
+<div id="mainTabs"><button id="tabGeneralBtn" class="active" type="button">일반 다운로드</button><button id="tabSongBtn" type="button">노래</button></div>
+<!-- 메뉴바: 고전 다운로드 관리자(IDM식) 레이아웃, 아이콘은 자체 제작 SVG -->
+<div id="menubar">
+  <div class="menu"><button id="menuFile">File</button><div class="dropdown">
+    <button data-act="add"><span class="dd-label" data-i18n="add">+ Download</span><span>Ctrl+Enter</span></button>
+    <button data-act="torrent"><span class="dd-label" data-i18n="torrentFile">Open .torrent file…</span></button>
+    <button data-act="paste"><span class="dd-label" data-i18n="paste">Paste</span></button>
+    <button data-act="grab"><span class="dd-label" data-i18n="grab">Grab links from page</span></button>
+    <hr>
+    <button data-act="openDir"><span class="dd-label" data-i18n="openDir">Open folder</span></button>
+  </div></div>
+  <div class="menu"><button id="menuEdit">Edit</button><div class="dropdown">
+    <button data-act="pauseAll"><span class="dd-label" data-i18n="pauseAll">Pause all</span></button>
+    <button data-act="resumeAll"><span class="dd-label" data-i18n="resumeAll">Resume all</span></button>
+    <hr>
+    <button data-act="clearDone"><span class="dd-label" data-i18n="clearDone">Clear completed</span></button>
+  </div></div>
+  <div class="menu"><button id="menuHelp">Help</button><div class="dropdown">
+    <button data-act="help"><span class="dd-label" data-i18n="help">How it works</span></button>
+  </div></div>
+  <div id="title-path"><span id="sub">Download queue with pause &amp; resume</span></div>
+  <div id="top-pick">
+    <button id="langBtn" class="ghost">English</button>
+    <label class="themePick" title="Theme"><span class="ic small"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="8.5" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="15.5" cy="10" r="1" fill="currentColor"/></svg></span><select id="theme"><optgroup id="themeDark" label="Dark"><option value="dark-green">Dark Green</option><option value="navy">Navy</option><option value="dark-gray">Dark Gray</option></optgroup><optgroup id="themeCalm" label="Calm"><option value="caramel">Cafe Caramel</option><option value="light-gray">Light Gray</option><option value="slate">Slate Blue</option></optgroup></select></label>
+  </div>
+</div>
+
+<!-- 큰 아웃라인 아이콘 + 아래 이름 도구모음 -->
+<div id="toolbar">
+  <button id="addBtn" class="primary" data-tip="+ Download"><span class="ic"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span class="tb-label" id="addLabel">+ Download</span></button>
+  <button id="torrentBtn" data-tip="Torrent"><span class="ic"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v7a6 6 0 0 0 12 0V4"/><path d="M6 4h4v5H6zM14 4h4v5h-4z"/></svg></span><span class="tb-label" id="torrentLabel">Torrent</span></button>
+  <button id="resumeAllBtn" data-tip="Resume"><span class="ic"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M10 8.5v7l6-3.5z"/></svg></span><span class="tb-label" id="resumeAllLabel">Resume</span></button>
+  <button id="pauseAllBtn" data-tip="Stop"><span class="ic"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.5 8.5v7M14.5 8.5v7"/></svg></span><span class="tb-label" id="pauseAllLabel">Stop</span></button>
+  <button id="stopAllBtn" data-tip="Stop All"><span class="ic"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12V6.5a1.5 1.5 0 0 1 3 0V11m0-5.5v-1a1.5 1.5 0 0 1 3 0V11m0-5a1.5 1.5 0 0 1 3 0v6m0-3a1.5 1.5 0 0 1 3 0v4a7 7 0 0 1-7 7h-1c-3 0-5-1.5-6.5-4L4 13.5c-.6-1.2.8-2.3 1.8-1.4L8 14"/></svg></span><span class="tb-label" id="stopAllLabel">Stop All</span></button>
+  <button id="clearDoneBtn" data-tip="Delete Done"><span class="ic"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2m-8 0 1 13h8l1-13M10 11v6M14 11v6"/></svg></span><span class="tb-label" id="clearDoneLabel">Delete Done</span></button>
+  <button id="optionsBtn" data-tip="Options"><span class="ic"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span><span class="tb-label" id="optionsLabel">Options</span></button>
+  <button id="schedulerBtn" data-tip="Scheduler"><span class="ic"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span><span class="tb-label" id="schedulerLabel">Scheduler</span></button>
+  <button id="startQueueBtn" data-tip="Start Queue"><span class="ic"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11M4 10h11M4 15h7"/><path d="m15 13 6 3.5-6 3.5z"/></svg></span><span class="tb-label" id="startQueueLabel">Start Queue</span></button>
+  <button id="grabBtn" data-tip="Grabber"><span class="ic"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3a9 9 0 0 1 9 9M12 21a9 9 0 0 1-9-9M3 12h4M17 12h4"/></svg></span><span class="tb-label" id="grabLabel">Grabber</span></button>
+  <button id="pasteBtn" data-tip="Paste"><span class="ic"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9 5a3 3 0 0 1 6 0M9 12h6M9 16h4"/></svg></span><span class="tb-label" id="pasteLabel">Paste</span></button>
+  <button id="openDirBtn" data-tip="Open folder"><span class="ic"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span class="tb-label" id="openDirLabel">Open folder</span></button>
+  <div class="spacer"></div>
+  <input id="search" type="text" placeholder="Search">
+</div>
+
+<div id="slotbar">
+  <span class="slotbar-label" id="dirLabel">저장 폴더</span>
+  <input type="text" id="dir" placeholder="~/Downloads">
+  <button id="browseDirBtn" class="ghost" data-tip="폴더 선택"><span class="ic small"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span id="browseLabel">폴더 선택</span></button>
+  <span class="slotbar-label" id="fileLabel">File name</span>
+  <input type="text" id="filename" placeholder="(auto from URL, single file only)">
+  <span class="slotbar-label">SHA-256</span>
+  <input type="text" id="sha256" placeholder="(optional, verify after download)">
+</div>
+
+<div id="main">
+  <div id="sidebar">
+    <div class="side-title" id="sideTitle">Categories</div>
+    <div id="sideFilters"></div>
+    <select id="filter" hidden>
+      <option value="all">All</option><option value="active">Active</option>
+      <option value="done">Done</option><option value="error">Error</option><option value="scheduled">Scheduled</option><option value="torrent">Torrents</option>
+      <option value="video">Video/Audio</option><option value="archive">Archives</option>
+      <option value="doc">Documents</option><option value="media">Media</option><option value="other">Other</option>
+    </select>
+    <p class="muted" id="toolsInfo"></p>
+    <div class="side-hint" id="hint"></div>
+  </div>
+
+  <div id="content">
+    <section id="addPanel">
+      <div class="row"><textarea id="url" rows="3" placeholder="https://example.com/file.zip&#10;magnet:?xt=urn:btih:…  ·  /path/to/file.torrent&#10;(one per line — or drop .torrent files / links on this window)"></textarea></div>
+      <div class="row opts">
+        <label><span id="modeLabel">Mode</span>
+        <select id="mode"><option value="file">File (curl/aria2)</option><option value="video">Video/Audio (yt-dlp)</option></select></label>
+        <label id="formatWrap" hidden><span id="formatLabel">Format</span>
+        <select id="format"><option value="best">Best MP4</option><option value="1080">MP4 ≤1080p</option>
+        <option value="720">MP4 ≤720p</option><option value="mp3">Audio MP3</option><option value="m4a">Audio M4A</option></select></label>
+        <label id="subsWrap" hidden><input type="checkbox" id="subtitles"> <span id="subsLabel">Subtitles (en/ko)</span></label>
+        <label id="playlistWrap" hidden><input type="checkbox" id="playlist"> <span id="playlistLabel">Whole playlist</span></label>
+        <label><span id="engineLabel">Engine</span>
+        <select id="engine"><option value="auto">Auto</option><option value="curl">curl (1 connection)</option>
+        <option value="aria2c">aria2c (multi-connection)</option></select></label>
+        <label><span id="connLabel">Connections</span>
+        <input type="number" id="connections" value="16" min="1" max="32" style="width:60px"></label>
+        <label><span id="speedLabel">Speed limit KB/s</span>
+        <input type="number" id="speedLimit" value="0" min="0" style="width:84px"></label>
+        <label><span id="retryLabel">Retries</span>
+        <input type="number" id="retries" value="3" min="0" max="10" style="width:56px"></label>
+        <label><span id="maxLabel">At once</span>
+        <input type="number" id="maxActive" value="3" min="1" max="10" style="width:52px"></label>
+      </div>
+      <div class="row opts">
+        <label><span id="scheduleLabel">Start at (optional)</span>
+        <input type="datetime-local" id="scheduleAt"></label>
+        <label><input type="checkbox" id="categoryFolder"> <span id="categoryLabel">Save into category folder</span></label>
+        <label><input type="checkbox" id="clipboardWatch"> <span id="clipboardLabel">Watch clipboard for URLs</span></label>
+        <label><input type="checkbox" id="clipboardAutoAdd"> <span id="clipboardAutoLabel">Auto-add copied download URLs</span></label>
+        <label><input type="checkbox" id="notifyDone" checked> <span id="notifyLabel">Notify when done</span></label>
+      </div>
+      <div class="row opts browser-box" id="browserBox">
+        <b id="browserTitle">Browser integration</b>
+        <label><input type="checkbox" id="bridgeEnabled" checked> <span id="bridgeEnabledLabel">Local bridge (127.0.0.1:17890)</span></label>
+        <span class="chip" id="bridgeStatus"></span>
+        <label><span id="bridgeTokenLabel">Pairing token</span>
+        <input type="text" id="bridgeToken" readonly style="width:210px"></label>
+        <button id="bridgeCopyBtn" class="ghost" type="button">Copy token</button>
+        <button id="bridgeRegenBtn" class="ghost" type="button">Regenerate</button>
+        <a id="protocolTestLink" href="oma-download://add?url=https%3A%2F%2Fexample.com%2Ffile.zip&amp;filename=file.zip">Test oma-download:// link</a>
+        <span class="muted" id="browserHint"></span>
+      </div>
+      <div class="row opts browser-box" id="startTrayBox">
+        <b id="startTrayTitle">Start / tray</b>
+        <label><input type="checkbox" id="autostart"> <span id="autostartLabel">Start at login</span></label>
+        <label><input type="checkbox" id="startMinimized"> <span id="startMinimizedLabel">Start minimized (tray only)</span></label>
+        <label><input type="checkbox" id="closeToTray"> <span id="closeToTrayLabel">Close button hides to tray</span></label>
+        <label><input type="checkbox" id="minimizeToTray"> <span id="minimizeToTrayLabel">Minimize hides to tray</span></label>
+        <span class="chip" id="startTrayStatus"></span>
+        <span class="muted" id="startTrayHint"></span>
+      </div>
+      
+      <details class="row opts browser-box" id="advancedBox" open>
+        <summary><b>고급 · 자동화 (v18)</b></summary>
+        <label>프록시 <input type="text" id="advProxy" placeholder="socks5://127.0.0.1:1080" style="width:190px"></label>
+        <label>VPN 인터페이스 <input type="text" id="advIface" placeholder="wg0" style="width:70px"></label>
+        <label><input type="checkbox" id="advAutoTune" checked> aria2 자동 조정</label>
+        <label><input type="checkbox" id="advHttp3"> HTTP/3 (기본 HTTP/2)</label>
+        <label><input type="checkbox" id="advBlockPrivate"> 내부망 차단 (SSRF)</label>
+        <label><input type="checkbox" id="advYtAria2"> yt-dlp aria2 외부 다운로더</label>
+        <label>쿠키 프로필 <select id="advCookieProfile"><option value="">없음</option><option>chrome</option><option>firefox</option><option>brave</option><option>edge</option><option>chromium</option></select></label>
+        <label>쿠키·Referer 허용 호스트 <input type="text" id="advAllowedHosts" placeholder="example.com,cdn.example.com" style="width:190px"></label>
+        <label>사이트 규칙 (호스트=폴더|엔진|연결|속도KB) <input type="text" id="advSiteRules" placeholder="example.com=~/Downloads|aria2c|16|0" style="width:300px"></label>
+        <label>미러 주소 (줄마다) <input type="text" id="advMirrors" placeholder="https://mirror.example.com/" style="width:220px"></label>
+        <label>야간 속도 KB/s <input type="number" id="advNightSpeed" value="0" min="0" style="width:80px"></label>
+        <label>업무시간 속도 KB/s <input type="number" id="advDaySpeed" value="0" min="0" style="width:80px"></label>
+        <label>시딩 비율 <input type="number" id="advSeedRatio" value="0" min="0" step="0.1" style="width:64px"></label>
+        <label>토렌트 파일 선택 <input type="text" id="advBtSelect" placeholder="1,3,5-8" style="width:90px"></label>
+        <label><input type="checkbox" id="advSequential"> 순차·스트리밍 우선</label>
+        <button id="advTorrentFilesBtn" class="ghost" type="button">토렌트 내부 파일</button>
+        <label><input type="checkbox" id="advPostExtract"> 완료 후 압축 풀기</label>
+        <label>완료 후 이동 폴더 <input type="text" id="advPostMove" placeholder="~/Downloads/done" style="width:170px"></label>
+        <label>이름 규칙 <input type="text" id="advPostName" placeholder="{name}{ext}" style="width:130px"></label>
+        <label>완료 스크립트 <input type="text" id="advPostScript" placeholder="notify-send done $OMA_FILENAME" style="width:220px"></label>
+        <label>웹훅 <input type="text" id="advWebhook" placeholder="https://…" style="width:190px"></label>
+        <label>RSS·페이지 감시 <input type="text" id="advFeedUrl" placeholder="https://example.com/feed.xml" style="width:230px"></label>
+        <label><input type="checkbox" id="advFeedWatch"> 10분마다 새 링크 수집</label>
+        <button id="advFeedBtn" class="ghost" type="button">피드 링크 가져오기</button>
+        <button id="advCheckLinksBtn" class="ghost" type="button">링크 유효성 검사</button>
+        <button id="advRetryFailedBtn" class="ghost" type="button">실패 일괄 재시도</button>
+        <button id="advDupHashBtn" class="ghost" type="button">같은 파일 해시 찾기</button>
+        <button id="advExportBtn" class="ghost" type="button">이력 내보내기</button>
+        <label class="ghost">이력 가져오기 <input type="file" id="advImportFile" accept=".json" style="width:170px"></label>
+        <label><input type="checkbox" id="advClassify"> 완료 후 자동 분류</label>
+        <label>분류 프리셋 <select id="advClassifyPreset"><option value="category">종류별 폴더 (영상/음악/이미지/문서/압축/프로그램)</option><option value="extension">확장자별 폴더</option><option value="date">날짜별 폴더</option></select></label>
+        <label>업데이트 확인 주소 <input type="text" id="advUpdateUrl" placeholder="https://…/version.json" style="width:220px"></label>
+        <button id="advCheckUpdateBtn" class="ghost" type="button">업데이트 확인</button>
+        <button id="advExportLogBtn" class="ghost" type="button">오류 로그 내보내기</button>
+        <button id="advBackupBtn" class="ghost" type="button">설정 백업</button>
+        <label>설정 복원 경로 <input type="text" id="advRestorePath" placeholder="~/Downloads/oma-dm-settings-backup-….json" style="width:260px"></label>
+        <button id="advRestoreBtn" class="ghost" type="button">설정 복원</button>
+        <canvas id="advSpeedGraph" width="520" height="64" style="display:block"></canvas>
+        <span class="muted" id="advStats"></span>
+        <span class="muted" id="advMsg"></span>
+      </details>
+      <p class="muted" id="preview"></p>
+    </section>
+    <div id="breadcrumb"><b id="listTitle">Downloads</b>
+      <span class="chip" id="chipActive"></span>
+      <span class="chip" id="chipSpeed"></span>
+      <span class="chip" id="chipAria"></span>
+      <button id="installAria" hidden>aria2 받기</button>
+    </div>
+    <div id="table-head" aria-hidden="true">
+      <span id="colName">File Name</span><span id="colSize">Size</span><span id="colStatus">Status</span>
+      <span id="colEta">Time left</span><span id="colRate">Transfer rate</span>
+      <span id="colDate">Date</span><span id="colEngine">Engine</span>
+    </div>
+    <div id="table-wrap">
+      <section id="list"></section>
+      <div id="empty" hidden>
+        <div class="empty-big"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 19h16"/></svg></div>
+        <p id="emptyText">No downloads yet. Paste a URL above.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="statusbar">
+  <span id="msg">Ready</span>
+  <span id="status-right">omadownloadmanager-v18 · v0.18.0</span>
+</div>
+<div id="version-badge">v0.18.0</div>
+<div id="dropOverlay" hidden><div class="drop-box"><span class="ic big"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 19h16"/></svg></span><span id="dropText">Drop .torrent files or links to add</span></div></div>
+
+<!-- 다운로드 상세 팝업 (고전 다운로드 창 방식) -->
+<div id="detailBackdrop" hidden>
+  <div id="detailDialog" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div id="detailHead"><span id="detailTitle"></span>
+      <button id="detailClose" class="ghost" aria-label="Close">✕</button></div>
+    <div id="detailTabs">
+      <button data-tab="status" class="active" id="tabStatus">Download status</button>
+      <button data-tab="speed" id="tabSpeed">Speed Limiter</button>
+      <button data-tab="completion" id="tabCompletion">Options on completion</button>
+    </div>
+    <div id="detailBody"></div>
+    <div class="detail-bar bar"><i id="detailBarFill"></i></div>
+    <div id="detailActions">
+      <button id="detailMore" class="ghost">Show details &gt;&gt;</button>
+      <span class="spacer"></span>
+      <button id="detailPause" class="ghost">Pause</button>
+      <button id="detailCancel" class="ghost">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<section id="songTab">
+
+<header id="song-menubar">
+  <h1>OMA-SongDown</h1>
+  <span class="sub">노래 검색 · 다운로드 · 태그/커버 · 유사곡 이어찾기 · 기록 DB · yt-dlp + ffmpeg + deno</span>
+  <span class="spacer"></span>
+  <div id="tools"></div>
+  <select id="themeSel" title="테마"></select>
+</header>
+
+<main>
+  <!-- 왼쪽 단: 노래 찾기 + 후보곡/유사곡/기록 목록 -->
+  <div class="col left">
+    <section>
+      <h2>노래 찾기</h2>
+      <div class="row">
+        <div class="grow"><label>노래 제목</label><input type="text" id="title" style="width:100%" placeholder="예: 밤편지"></div>
+        <div class="grow"><label>가수 이름</label><input type="text" id="artist" style="width:100%" placeholder="예: 아이유"></div>
+        <div class="grow"><label>추가 검색어 (선택)</label><input type="text" id="extra" style="width:100%" placeholder="예: official audio, live"></div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <label class="check"><input type="checkbox" id="src-youtube" checked> YouTube</label>
+        <label class="check"><input type="checkbox" id="src-soundcloud" checked> SoundCloud</label>
+        <span class="hint">또는 제목 칸에 URL을 붙여넣으면 그 주소에서 받습니다</span>
+        <span class="spacer"></span>
+        <button class="primary" id="search-btn">후보곡 찾기</button>
+        <select id="similar-depth" title="유사곡 이어찾기 단계">
+          <option value="1">유사곡 1단계</option>
+          <option value="2" selected>이어서 2단계</option>
+          <option value="3">이어서 3단계</option>
+        </select>
+        <button id="similar-btn">유사곡 찾기</button>
+      </div>
+    </section>
+
+    <section class="fill">
+      <div class="tabs">
+        <button id="tab-candidates" class="active">후보곡</button>
+        <button id="tab-similar">유사곡</button>
+        <button id="tab-history">기록 (DB)</button>
+        <span id="list-info" class="hint" style="margin-left:auto"></span>
+      </div>
+      <div id="candidates" class="list"></div>
+      <div id="similar" class="list hidden"></div>
+      <div class="row hidden" id="similar-actions" style="margin-top:10px;flex:none">
+        <button id="similar-all">전부 선택</button>
+        <button id="similar-none">선택 해제</button>
+        <button class="primary" id="similar-download">선택한 유사곡 다운로드</button>
+        <span class="hint">곡마다 [이어서 유사곡]을 누르면 그 곡에서 또 찾습니다</span>
+      </div>
+      <div id="history" class="hidden">
+        <div class="row" style="margin-bottom:8px;flex:none">
+          <input type="text" id="history-query" class="grow" placeholder="기록 검색 (제목·가수)">
+          <select id="history-kind">
+            <option value="">전부</option>
+            <option value="candidates">후보 검색</option>
+            <option value="meta">태그 조회</option>
+            <option value="similar">유사곡</option>
+            <option value="similar_chain">유사곡 이어찾기</option>
+            <option value="download">다운로드</option>
+          </select>
+          <button id="history-refresh">새로고침</button>
+          <button id="history-clear">기록 전부 삭제</button>
+        </div>
+        <div id="history-stats" class="hint" style="margin-bottom:8px;flex:none"></div>
+        <div id="history-list" class="list"></div>
+        <div id="history-detail" style="margin-top:10px"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 오른쪽 단: 태그·커버 / 재생 확인 / 설정 / 로그 -->
+  <div class="col right">
+    <section>
+      <h2>태그 · 커버 (외부에서 가져옴)</h2>
+      <div class="meta-grid">
+        <img id="meta-cover" alt="">
+        <div class="fields">
+          <div><label>제목</label><input type="text" id="m-title"></div>
+          <div><label>가수</label><input type="text" id="m-artist"></div>
+          <div><label>앨범</label><input type="text" id="m-album"></div>
+          <div><label>앨범 아티스트</label><input type="text" id="m-album-artist"></div>
+          <div><label>연도</label><input type="text" id="m-year"></div>
+          <div><label>장르</label><input type="text" id="m-genre"></div>
+          <div><label>트랙 번호</label><input type="text" id="m-track"></div>
+          <div><label>커버 주소</label><input type="text" id="m-cover"></div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button id="meta-btn">태그 다시 가져오기</button>
+        <button class="primary" id="download-btn" disabled>선택한 후보 다운로드</button>
+      </div>
+      <div id="selected-info" class="hint" style="margin-top:8px">후보곡을 선택하세요.</div>
+    </section>
+
+    <section>
+      <h2>재생 확인</h2>
+      <div id="player-label" style="font-weight:600;margin-bottom:6px">다운로드한 곡의 [재생]을 누르면 여기서 바로 들을 수 있습니다.</div>
+      <audio id="player" controls preload="metadata"></audio>
+      <div id="player-info" class="qmeta"></div>
+    </section>
+
+    <section>
+      <h2>설정</h2>
+      <div class="fields">
+        <div style="grid-column:1/-1"><label>저장 폴더</label><input type="text" id="s-output"></div>
+        <div><label>형식</label>
+          <select id="s-format">
+            <option value="mp3">MP3</option><option value="flac">FLAC</option>
+            <option value="m4a">M4A</option><option value="opus">Opus</option>
+            <option value="ogg">OGG</option><option value="wav">WAV</option>
+          </select></div>
+        <div><label>음질 (손실 형식)</label>
+          <select id="s-quality">
+            <option value="best">최고 (VBR)</option><option value="320">320kbps</option>
+            <option value="256">256kbps</option><option value="192">192kbps</option>
+            <option value="128">128kbps</option>
+          </select></div>
+        <div><label>동시 다운로드</label>
+          <select id="s-concurrency">
+            <option>1</option><option>2</option><option>4</option><option>8</option><option>16</option>
+          </select></div>
+        <div><label>파일명 틀</label><input type="text" id="s-pattern"></div>
+        <div style="grid-column:1/-1"><label>Last.fm API 키 (유사곡·태그, 선택)</label>
+          <input type="password" id="s-lastfm"></div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button id="save-settings">설정 저장</button>
+        <button id="open-folder">저장 폴더 열기</button>
+        <button id="install-tools">yt-dlp·deno 설치/업데이트</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>로그</h2>
+      <div class="log" id="log"></div>
+    </section>
+  </div>
+</main>
+
+<!-- 아래 고정 다운로드 큐: 항상 화면 아래에 붙어 있고, 경계를 끌면 높이 조절, 버튼으로 접기 -->
+<div id="queueDock">
+  <div id="queueGrip" title="끌어서 큐 높이 조절"></div>
+  <div class="queueHead">
+    <h2>다운로드 큐</h2>
+    <span id="queue-summary"></span>
+    <span class="spacer"></span>
+    <button id="queue-toggle">큐 접기</button>
+  </div>
+  <div id="queue"></div>
+</div>
+
+<footer id="statusBar">
+  <span id="version">노래 탭 (OMA-SongDown 통합)</span>
+  <span>태그/커버: iTunes · Deezer · MusicBrainz · Last.fm</span>
+  <span>유사곡: Deezer 관련 가수 · Last.fm</span>
+  <span>검색·후보·유사곡·다운로드 전부 DB 저장</span>
+</footer>
+
+</section>
+<script src="progress.js"></script>
+<script src="app.js"></script>
+<script src="advanced.js"></script>
+<script src="song.js"></script>
+</body>
+</html>

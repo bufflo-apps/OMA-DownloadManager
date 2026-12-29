@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.bufflo.bufflodownloadmanager</id>
+  <name>OMA-DownloadManager</name>
+  <summary>Download manager with pause, resume, torrent and song downloads</summary>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <description>
+    <p>
+      Multi-connection downloads via aria2c with a curl fallback, torrent
+      and magnet support, yt-dlp video/audio, an integrated song tab
+      (search, tags, cover art), clipboard and browser-extension
+      integration, scheduler, and login autostart with a system tray.
+    </p>
+  </description>
+  <launchable type="desktop-id">com.bufflo.bufflodownloadmanager.desktop</launchable>
+  <categories>
+    <category>Network</category>
+    <category>FileTransfer</category>
+  </categories>
+  <releases>
+    <release version="0.18.0" date="2026-12-28"/>
+  </releases>
+</component>

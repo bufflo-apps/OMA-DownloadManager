@@ -1,0 +1,11 @@
+[package]
+name = "omasongdown-core"
+version = "3.0.0"
+edition = "2021"
+description = "OMA-SongDown core: yt-dlp/ffmpeg/deno song search, download, external tag/cover, similar songs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.32", features = ["bundled"] }
+oma-dm-core = { path = "../oma-dm-core" }

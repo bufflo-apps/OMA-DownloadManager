@@ -1,0 +1,19 @@
+{
+  "name": "OMA-DownloadManager",
+  "slug": "bufflodownloadmanager",
+  "version": "0.18.0",
+  "category": "Network",
+  "platforms": [
+    "linux"
+  ],
+  "license": "MIT",
+  "homepage": "",
+  "title_en": "OMA-DownloadManager — multi-download, torrent, clipboard/browser, autostart + tray",
+  "description_en": "Download manager for http/https/ftp(s) files, magnet links, local .torrent files and yt-dlp video/audio. Up to 10 downloads at once and 32 connections via aria2c, pause/resume, scheduler, category folders, page link grabber, background clipboard URL watch with optional auto-add, browser extension + local bridge (127.0.0.1:17890, pairing token) and oma-download:// protocol, SHA-256 verify, login autostart, start minimized to the system tray, close/minimize-to-tray options. Korean first run, English switch.",
+  "title_ko": "OMA-DownloadManager — 멀티 다운로드·토렌트·클립보드/브라우저·자동 실행/트레이",
+  "description_ko": "http/https/ftp(s) 파일, magnet, 로컬 .torrent 파일, yt-dlp 영상/음성 다운로드 관리자입니다. aria2c로 동시 10개·연결 최대 32개, 일시정지/이어받기, 예약, 분류 폴더, 페이지 링크 수집, 백그라운드 클립보드 주소 감시(자동 추가 선택), 브라우저 확장+로컬 브리지(127.0.0.1:17890, 페어링 토큰), oma-download:// 프로토콜, SHA-256 검증, 로그인 시 자동 실행, 트레이로 최소화된 상태로 시작, 닫기/최소화 시 트레이로 숨기기를 지원합니다. 처음 실행 한국어, 영어 전환 가능.",
+  "install_ubuntu": "unzip omadownloadmanager-261228-v18.zip && cd omadownloadmanager && ./build-appimage.sh --install-deps --install",
+  "install_arch": "unzip omadownloadmanager-261228-v18.zip && cd omadownloadmanager && ./build-appimage.sh --install-deps --install",
+  "source_zip": "omadownloadmanager-261228-v18.zip",
+  "made_by": "Bufflo (Rust + Tauri)"
+}

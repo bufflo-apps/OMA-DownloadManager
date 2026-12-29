@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=OMA-DownloadManager
+Comment=Download queue with multi-connection, torrent, clipboard and browser integration
+Exec=__APP_PATH__ %u
+Icon=oma-downloadmanager
+Terminal=false
+Categories=Network;FileTransfer;
+MimeType=x-scheme-handler/oma-download;
+StartupNotify=true

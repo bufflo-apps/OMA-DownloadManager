@@ -1,0 +1,58 @@
+# Flatpak manifest for OMA-DownloadManager v18 (0.18.0)
+# Build: flatpak-builder --user --install --force-clean build-dir \
+#          packaging/com.bufflo.bufflodownloadmanager.yml
+#
+# Notes:
+# - The GNOME runtime provides WebKitGTK/GTK and curl. aria2c, yt-dlp,
+#   ffmpeg and deno are NOT in the runtime: inside the sandbox the app
+#   falls back to curl downloads, and the song tab can fetch yt-dlp /
+#   deno into its tools dir (ffmpeg still needs a system install, so
+#   song conversion may be unavailable in the Flatpak build).
+# - Cargo dependencies are fetched during the build, so this manifest
+#   needs network at build time (build-args --share=network). It is a
+#   local-build manifest, not a Flathub submission manifest.
+app-id: com.bufflo.bufflodownloadmanager
+runtime: org.gnome.Platform
+runtime-version: '48'
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: bufflodownloadmanager
+finish-args:
+  - --share=network
+  - --share=ipc
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --device=dri
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+  # Downloads go to ~/Downloads, songs to ~/Music by default. The app
+  # config/data dirs live inside the sandbox (~/.var/app/<id>/...),
+  # except the SongDown settings/history it shares with the standalone
+  # app, which are granted explicitly below.
+  - --filesystem=xdg-download:create
+  - --filesystem=xdg-music:create
+  - --filesystem=home/.config/oma-songdown:create
+  - --filesystem=home/.local/share/oma-songdown:create
+  - --env=PATH=/app/bin:/usr/bin:/bin
+modules:
+  - name: oma-downloadmanager
+    buildsystem: simple
+    build-options:
+      append-path: /usr/lib/sdk/rust-stable/bin
+      build-args:
+        - --share=network
+      env:
+        CARGO_HOME: /run/build/oma-downloadmanager/cargo
+    build-commands:
+      - cd src-tauri && cargo build --release
+      - install -Dm755 src-tauri/target/release/bufflodownloadmanager /app/bin/bufflodownloadmanager
+      - install -Dm644 packaging/oma-downloadmanager.desktop /app/share/applications/com.bufflo.bufflodownloadmanager.desktop
+      - sed -i -e 's|Exec=__APP_PATH__|Exec=bufflodownloadmanager|' -e 's|Icon=oma-downloadmanager|Icon=com.bufflo.bufflodownloadmanager|' /app/share/applications/com.bufflo.bufflodownloadmanager.desktop
+      - install -Dm644 packaging/com.bufflo.bufflodownloadmanager.metainfo.xml /app/share/metainfo/com.bufflo.bufflodownloadmanager.metainfo.xml
+      - install -Dm644 src-tauri/icons/256x256.png /app/share/icons/hicolor/256x256/apps/com.bufflo.bufflodownloadmanager.png
+      - install -Dm644 src-tauri/icons/128x128.png /app/share/icons/hicolor/128x128/apps/com.bufflo.bufflodownloadmanager.png
+    sources:
+      - type: dir
+        path: ..

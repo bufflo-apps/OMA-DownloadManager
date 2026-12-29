@@ -1,0 +1,8 @@
+[package]
+name = "oma-dm-core"
+version = "0.18.0"
+edition = "2021"
+description = "OMA-DownloadManager pure helpers: SSRF host checks, link extraction, secret masking, resume verification"
+
+[dependencies]
+serde_json = "1"

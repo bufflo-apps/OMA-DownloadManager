@@ -1,0 +1,119 @@
+{
+  "apps": [
+    {
+      "alarm_seen_version": "",
+      "design": "",
+      "features": [
+        "v18 전수조사 수정: 버튼 4개 무동작, 설정 백업/복원 실제 적용, 같은 크기 다른 내용 완료 오인/이어붙이기 손상 검증, SSRF 우회·리다이렉트, 쿠키·토큰 누출, 노래 URL 주입/file:// 커버, RSS enclosure, 설정 원자 쓰기, Flatpak/deb/rpm 의존성, 확장 manifest 0.18.0 (2026-12-28)",
+        "v17 real-network bug fixes: aria2 piece-length min 1M, progress/speed overwrite, link-check proxy CONNECT, yt-dlp filename/format fallback, curl UA retry on 403, HEAD total correction, APP_VERSION 0.17.0 (2026-12-28)",
+        "v16 aria2 auto-fetch (distro package, no sudo, GPL notice kept) + curl fallback when aria2 missing (2026-12-28)",
+        "v15 deep-test bug fixes: auto-classify trigger/date folder, song URL search, extension cookie host permission, resume/link-check/update-check fixes (2026-12-28)",
+        "v13 advanced automation + security hardening (2026-12-28)",
+        "Autostart at login (XDG), start minimized to system tray, close/minimize-to-tray options, tray menu (show/hide/pause/resume/quit) (2026-12-24)",
+        "Clipboard URL recognition (native wl-paste/xclip watcher, optional auto-add) + browser extension/local bridge/oma-download:// protocol (2026-12-24)",
+        "Multi-download up to 10 at once + 32 connections, torrent (.torrent file/magnet) via aria2c, IDM-style outline-icon UI with detail dialog (2026-12-24)",
+        "Common progress status card with completion and error notices (2026-12-23 spec)"
+      ],
+      "github": "",
+      "id": "bufflodownloadmanager",
+      "kind": "desktop",
+      "last_run_method": "",
+      "latest": "v18",
+      "links": [],
+      "memo": "Renamed BuffloDownloadManager -> OMA-DownloadManager v9 2026-12-24; id kept as bufflodownloadmanager for history continuity.",
+      "name": "OMA-DownloadManager",
+      "site": "",
+      "versions": [
+        {
+          "version": "v18",
+          "date": "2026-12-28",
+          "note": "전수조사 문제 전부 수정: 업데이트/로그/백업/복원 버튼 JS 오류, 설정 백업에 프런트 설정 포함+복원 즉시 적용(재시작 유지), 기존 파일 검증(출처 해시/ETag/구간 샘플, 검증 불가 시 옆으로 옮기고 새로 받음), SSRF IPv6/localhost./십진 IP 우회와 리다이렉트 홉 검사, 쿠키 도메인 고정 파일+0600 설정으로 argv/리다이렉트 누출 제거, 노래 URL --exec 주입과 file://·내부망 커버 차단, RSS enclosure/media:content 파싱, 설정 원자 쓰기+깨진 파일 보존, Flatpak 런타임48/메타인포/아이콘, deb/rpm curl 의존+권장 패키지. 확장 manifest 0.18.0. v17 이하 빌드 금지.",
+          "blocked": false,
+          "status": "최신",
+          "memo": ""
+        },
+        {
+          "version": "v17",
+          "date": "2026-12-28",
+          "note": "실제 네트워크 테스트 버그 수정: aria2 자동 튜닝 piece-length 256K(aria2 최소 1M 미만)로 64MiB 미만 aria2 다운로드가 전부 실패하던 것, aria2 진행/속도를 파일 길이로 덮어써 속도 0·진행 부풀림이던 것, 링크 검사가 프록시 CONNECT 200만 보고 죽은 링크를 OK로 표시하던 것, yt-dlp 로그를 거꾸로 읽어 변환 전 파일명(.webm)을 잡던 것, 720/1080 포맷 선택 폴백 없음, 브라우저 UA 403 사이트에서 curl UA로 1회 재시도, 완료 시 잘못된 HEAD 총량을 실제 파일 크기로 정정, APP_VERSION 0.15.0→0.17.0. 확장 manifest 0.17.0. v16 이하 빌드 금지.",
+          "blocked": true,
+          "status": "빌드 금지",
+          "memo": ""
+        },
+        {
+          "version": "v16",
+          "date": "2026-12-28",
+          "note": "aria2 없음 대응: 일반 파일은 엔진 설정과 무관하게 curl 폴백, curl HTTP/2·3는 https에만. aria2 받기 버튼: 배포판 저장소 패키지(apt/pacman/dnf 서명 해시 검증)를 sudo 없이 ~/.local/share/oma-downloadmanager/tools에 풀어 사용, 의존 패키지 포함, GPL copyright·출처 기록. 실패 시 curl 계속. 확장 manifest 0.16.0. v15 이하 빌드 금지.",
+          "blocked": true,
+          "status": "빌드 금지",
+          "memo": ""
+        },
+        {
+          "version": "v15",
+          "date": "2026-12-28",
+          "note": "심화 테스트 버그 수정: 자동 분류가 프런트 조건 누락으로 실행되지 않던 것, 날짜 분류 폴더 day-숫자→YYYY-MM-DD(로컬 날짜), 노래 URL 직접 검색 인자 1:https:// 오류, 브라우저 확장 쿠키 권한(호스트 권한 함께 요청), 완료 파일 재개/실행 중 재개 중복 실행, aria2 사전할당 부분파일 완료 오인, 링크 검사 리다이렉트→404 오판, 페이지 링크 수집 루트 주소 상대링크, 업데이트 확인 구버전 오안내, 재시작 시 완료 후 작업·통계·미러 재실행 방지, 분류 타입 추가(opus/avi/hwp 등). 확장 manifest 0.15.0. v14 이하 빌드 금지.",
+          "blocked": true,
+          "status": "빌드 금지",
+          "memo": ""
+        },
+        {
+          "version": "v14",
+          "date": "2026-12-28",
+          "note": "OMA-SongDown 통합: 일반 다운로드/노래 탭 분리, 노래 검색·후보·태그·표지·유사곡·이력 DB·동시 큐, 기존 SongDown 설정·이력 호환. 완료 후 자동 분류 프리셋(종류/확장자/날짜), 브라우저 확장 manifest 0.14.0 동기화, 업데이트 확인, 오류 로그 내보내기(동의 후), 설정 백업/복원, deb/rpm/AppImage/Flatpak 패키징. v13 이하 빌드 금지.",
+          "blocked": true,
+          "status": "빌드 금지",
+          "memo": ""
+        },
+        {
+          "version": "v13",
+          "date": "2026-12-28",
+          "note": "Common speed/security + advanced automation: aria2 auto-tune, yt-dlp aria2 external, row-only updates/dynamic polling, HTTP2/3, proxy/site rules, duplicate/mirror, post actions, RSS watch, history, time speed, torrent select/sequential/seed, cookie profiles, speed graph/stats, link check; CSP, withGlobalTauri off, injection guards, token/cookie/SSRF hardening. v12.1 and below forbidden.",
+          "blocked": true,
+          "status": "빌드 금지",
+          "memo": ""
+        },
+        {
+          "version": "v12",
+          "date": "2026-12-24",
+          "note": "Login autostart via XDG desktop file ($APPIMAGE-aware, --minimized when start-minimized), start minimized to tray (--minimized/--tray/--hidden or persisted setting, no window flash), system tray icon (left-click toggle, right-click menu, ko/en labels, graceful fallback without appindicator), close/minimize-to-tray opt-ins, second launch shows tray-hidden window, backend queue thread keeps downloads advancing while hidden.",
+          "blocked": true,
+          "status": "빌드 금지",
+          "memo": ""
+        },
+        {
+          "version": "v11",
+          "date": "2026-12-24",
+          "note": "Background clipboard watch (wl-paste/xclip/xsel, opt-in, optional auto-add of direct file/magnet URLs), browser extension (context menus, popup, optional download interception, referer/cookie opt-in), token-protected local bridge 127.0.0.1:17890, oma-download:// protocol + desktop integration script, browser headers passed to aria2/curl without persisting cookies.",
+          "blocked": true,
+          "status": "빌드 금지",
+          "memo": ""
+        },
+        {
+          "version": "v10",
+          "date": "2026-12-24",
+          "note": "Multi-download (10 at once, default 16 connections, aria2 sidecar bundling in build scripts), local .torrent files (picker/drag-drop/paste magnet), torrent progress with connections/peers, IDM-style clean outline-icon UI + per-download detail dialog, new segmented-arc icon.",
+          "blocked": true,
+          "status": "빌드 금지",
+          "memo": ""
+        },
+        {
+          "version": "v9",
+          "date": "2026-12-24",
+          "note": "Renamed to OMA-DownloadManager (OMA- distribution naming). No feature change.",
+          "blocked": true,
+          "status": "빌드 금지",
+          "memo": ""
+        },
+        {
+          "blocked": true,
+          "date": "2026-12-23",
+          "memo": "",
+          "note": "Common progress status: an overall download status card (current file, real % from bytes, active count; indeterminate when a total size is unknown), completion/failure notices on download state changes, and progress for adding URLs, grabbing links, clearing completed, SHA-256 verify, delete file and queue restore. Per-job bars are indeterminate instead of 0% when the total is unknown. Queue/settings unchanged.",
+          "status": "빌드 금지",
+          "version": "v8"
+        }
+      ],
+      "zip_prefix": "omadownloadmanager"
+    }
+  ]
+}

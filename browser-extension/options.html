@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>OMA-DownloadManager Connector 옵션</title>
+<link rel="stylesheet" href="ui.css"></head>
+<body style="max-width:560px;margin:0 auto">
+<h1><img src="icons/icon32.png" alt="">OMA-DownloadManager Connector</h1>
+<p class="muted">앱의 “브라우저 연동” 영역에 표시되는 페어링 토큰을 붙여넣으세요.
+토큰은 이 브라우저에만 저장되며, 앱의 로컬 브리지(127.0.0.1:17890)로만 전송됩니다.</p>
+<label for="token">페어링 토큰</label>
+<input type="text" id="token" placeholder="앱에서 복사한 토큰" autocomplete="off">
+<label><input type="checkbox" id="intercept"> 브라우저 다운로드를 가로채 앱으로 보내기 (기본 꺼짐)</label>
+<label><input type="checkbox" id="sendReferer"> Referer 보내기</label>
+<label><input type="checkbox" id="sendCookies"> 쿠키 보내기 — 로그인 필요한 다운로드용. 켜면 쿠키 권한을 요청하고,
+대상 주소의 쿠키만 앱으로 보냅니다. 앱은 쿠키를 저장하지 않습니다. (기본 꺼짐)</label>
+<div class="row">
+  <button id="save">저장</button>
+  <button id="test" class="ghost">연결 테스트</button>
+</div>
+<div id="status"></div>
+<script src="shared.js"></script><script src="options.js"></script>
+</body></html>
